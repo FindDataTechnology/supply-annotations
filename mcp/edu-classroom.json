@@ -1,0 +1,123 @@
+{
+ "version": 1,
+ "server": "edu-classroom",
+ "annotation": {
+  "human": {
+   "zh": {
+    "name": "启材课堂",
+    "summary": "启材课堂：把课程产物生成为 OpenMAIC 互动课堂素材、提交生成任务，并查询终态与课堂链接。",
+    "whenToUse": "需要基于启材目录的课程与许可清单生成互动课堂，或跟踪课堂生成进度时。"
+   },
+   "en": {
+    "name": "Qicai classroom",
+    "summary": "Qicai classroom: turns course artifacts into OpenMAIC interactive-classroom material, submits generation tasks, and reports final state and classroom links.",
+    "whenToUse": "When building an interactive classroom from Qicai catalog courses and their licence manifests, or tracking generation progress."
+   },
+   "ja": {
+    "name": "啓材クラスルーム",
+    "summary": "啓材クラスルーム：講座成果物を OpenMAIC のインタラクティブ授業素材に変換し、生成タスクを投入して、終状態と授業リンクを照会します。",
+    "whenToUse": "啓材カタログの講座とライセンス情報から授業を生成するとき、または生成の進捗を追うとき。"
+   },
+   "es": {
+    "name": "Aula Qicai",
+    "summary": "Aula Qicai: convierte los productos de curso en material de aula interactiva OpenMAIC, envía tareas de generación e informa del estado final y los enlaces de aula.",
+    "whenToUse": "Al crear un aula interactiva a partir de cursos del catálogo Qicai y sus manifiestos de licencia, o al seguir el progreso de generación."
+   },
+   "fr": {
+    "name": "Classe Qicai",
+    "summary": "Classe Qicai : transforme les productions de cours en supports de classe interactive OpenMAIC, soumet les tâches de génération et indique l'état final et les liens de classe.",
+    "whenToUse": "Pour créer une classe interactive à partir des cours du catalogue Qicai et de leurs manifestes de licence, ou suivre la génération."
+   }
+  },
+  "canonical": {
+   "brief": "Qicai classroom MCP: converts course artifacts and licence manifests into OpenMAIC interactive-classroom material, submits generation tasks, and reports final state and classroom links."
+  },
+  "tools": {
+   "classroom_material": {
+    "human": {
+     "zh": {
+      "name": "课堂素材",
+      "summary": "把课程产物与许可清单转换为课堂素材 Markdown 和生成要求；只读。"
+     },
+     "en": {
+      "name": "Classroom material",
+      "summary": "Converts a course artifact and its licence manifest into classroom-material Markdown and a generation requirement; read-only."
+     },
+     "ja": {
+      "name": "授業素材",
+      "summary": "講座成果物とライセンス情報を授業素材の Markdown と生成要件に変換します。読み取り専用。"
+     },
+     "es": {
+      "name": "Material de aula",
+      "summary": "Convierte un producto de curso y su manifiesto de licencia en Markdown de material de aula y un requisito de generación; solo lectura."
+     },
+     "fr": {
+      "name": "Support de classe",
+      "summary": "Convertit une production de cours et son manifeste de licence en Markdown de support de classe et en exigence de génération ; en lecture seule."
+     }
+    },
+    "canonical": {
+     "brief": "Converts a course artifact and its licence manifest into classroom-material Markdown plus a generation requirement; read-only."
+    }
+   },
+   "classroom_generate": {
+    "human": {
+     "zh": {
+      "name": "生成课堂",
+      "summary": "提交课堂生成任务：默认立即返回 run_id，wait=true 时最多等待 30 分钟到终态。"
+     },
+     "en": {
+      "name": "Generate classroom",
+      "summary": "Submits a classroom-generation task: returns run_id immediately by default, or waits up to 30 minutes for the final state when wait=true."
+     },
+     "ja": {
+      "name": "授業を生成",
+      "summary": "授業生成タスクを投入します。既定では run_id を即時返し、wait=true なら最大 30 分待って終状態を返します。"
+     },
+     "es": {
+      "name": "Generar aula",
+      "summary": "Envía una tarea de generación de aula: devuelve run_id de inmediato por defecto, o espera hasta 30 minutos al estado final si wait=true."
+     },
+     "fr": {
+      "name": "Générer une classe",
+      "summary": "Soumet une tâche de génération de classe : renvoie run_id immédiatement par défaut, ou attend jusqu'à 30 minutes l'état final si wait=true."
+     }
+    },
+    "canonical": {
+     "brief": "Submits a classroom-generation task and returns run_id immediately, or waits up to 30 minutes for the final state when wait=true."
+    }
+   },
+   "classroom_status": {
+    "human": {
+     "zh": {
+      "name": "课堂状态",
+      "summary": "查询课堂生成任务状态；completed 时返回课堂链接；只读。"
+     },
+     "en": {
+      "name": "Classroom status",
+      "summary": "Checks a classroom-generation task's state and returns the classroom link once completed; read-only."
+     },
+     "ja": {
+      "name": "授業の状態",
+      "summary": "授業生成タスクの状態を照会し、completed のとき授業リンクを返します。読み取り専用。"
+     },
+     "es": {
+      "name": "Estado del aula",
+      "summary": "Consulta el estado de una tarea de generación de aula y devuelve el enlace del aula cuando está completed; solo lectura."
+     },
+     "fr": {
+      "name": "État de la classe",
+      "summary": "Consulte l'état d'une tâche de génération de classe et renvoie le lien de la classe une fois completed ; en lecture seule."
+     }
+    },
+    "canonical": {
+     "brief": "Checks a classroom-generation task's state and returns the classroom link once completed; read-only."
+    }
+   }
+  },
+  "provenance": {
+   "source": "finddata-supply-annotations",
+   "updatedAt": "2026-12-04"
+  }
+ }
+}

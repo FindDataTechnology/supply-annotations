@@ -9,6 +9,8 @@
   3. 覆盖      —— tools 键集合 == registry tool_list 名字集合（缺/多都红）
   4. 五语      —— 每轨必须有 zh/en/ja/es/fr；server 级有 whenToUse
   5. 禁辞      —— 绝对化表述与禁用别名
+  6. 公开锚    —— 匿名可见目录里的每条 MCP 条目必须有注释文件
+                  （只遍历已有文件会让从未建文件的新条目结构性失明）
 
 工具面取数：默认从生产 registry 只读取（与 scripts/reconcile_mcp_registry.py 同法）；
 离线用 --no-registry 退回 _sources 快照。
@@ -27,6 +29,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -45,6 +48,12 @@ SKILL_ANCHOR_FILES = {
 }
 #: 2.4 快照陈旧告警窗口（天）——告警不红
 SNAPSHOT_STALE_DAYS = 14
+
+#: MCP 域的条目全集锚：匿名可见目录。skill 域锚在 `_sources/skills.*.json`，
+#: MCP 域没有这样的通用快照——只 glob 已存在的注释文件会让「从未建过文件」的
+#: 可见条目永远不进循环（结构性失明）。目录取不到时告警跳过，不当通过。
+CATALOG_URL = os.environ.get("MCP_CATALOG_URL", "https://facet.finddatatech.cloud/api/mcp-catalog")
+CATALOG_LOCALE = os.environ.get("MCP_CATALOG_LOCALE", "zh")
 
 #: 绝对化表述（与 docs/marketing/audit.py 同款口径的收窄版）
 BANNED_PATTERNS = [
@@ -309,6 +318,24 @@ def load_source(entry: str) -> dict:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def public_catalog_entries() -> list[dict] | None:
+    """匿名可见的 MCP 条目（name / toolCount / annotation）。取不到返回 None。
+
+    这是覆盖门的条目全集锚：枚举的是**对外可见条目**，而不是已有注释文件。
+    目录取不到时返回 None，调用方只告警不判红——判不出不等于通过。
+    """
+    sep = "&" if "?" in CATALOG_URL else "?"
+    url = f"{CATALOG_URL}{sep}locale={CATALOG_LOCALE}"
+    try:
+        with urllib.request.urlopen(url, timeout=20) as resp:
+            doc = json.loads(resp.read().decode("utf-8"))
+    except Exception:  # noqa: BLE001 - 网络/解析失败统一退化为「无锚」
+        return None
+    rows = doc if isinstance(doc, list) else (
+        doc.get("servers") or doc.get("items") or doc.get("data") or [])
+    return [r for r in rows if isinstance(r, dict) and r.get("name")]
+
+
 #: 工具面取数的两条腿，顺序即优先级。
 #:
 #: spine 投影是 registry 现在**实际对外服务**的读面（add-supply-store-unification
@@ -507,6 +534,7 @@ def main() -> int:
               "确要按快照校验请显式 --no-registry", file=sys.stderr)
 
     errors: list[str] = []
+    warnings: list[str] = []
     total_tools = 0
     for p in files:
         name = p.stem
@@ -531,8 +559,28 @@ def main() -> int:
 
     print(f"\n条目 {len(files)}，工具 {total_tools}")
 
+    # ── 公开条目全集锚（change: gate-live-mcp-annotation-coverage）─────────
+    # 旧入口只遍历已存在的注释文件；从未建文件的可见条目永不进循环。这里从
+    # 匿名目录取回可见全集，逐条断言有文件（缺工具数由上面的逐文件覆盖门判）。
+    # 与 registry 读面相互独立：pod 不可达时这条锚照样能判（目录是公网读面）。
+    catalog = public_catalog_entries()
+    if catalog is None:
+        warnings.append("公开条目锚取不到 /api/mcp-catalog（网络/解析失败），"
+                        "可见条目的文件覆盖门跳过——这不等于通过")
+    else:
+        gaps = 0
+        for row in catalog:
+            name = str(row["name"]).lstrip("/")
+            if args.only and name != args.only:
+                continue
+            if (MCP_DIR / f"{name}.json").exists():
+                continue
+            gaps += 1
+            n = row.get("toolCount")
+            fail(errors, f"{name}: 公开可见但无注释文件（0/{n if isinstance(n, int) else '?'}）")
+        print(f"公开条目锚：目录 {len(catalog)} 条可见，缺注释 {gaps} 条")
+
     # ── skill 域（add-skill-supply-annotations）─────────────────────────────
-    warnings: list[str] = []
     sk_stats = validate_skills_domain(errors, warnings)
     if sk_stats["files"]:
         print(

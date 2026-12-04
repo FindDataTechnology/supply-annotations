@@ -53,6 +53,10 @@ ENDPOINTS = {
     # 启材线（教育）目录：5 工具；装鉴权门（/mcp 与 /mcp/ 双路径均 401，2026-11-12 实测），
     # 故列在 ENDPOINTS 只为让 `--only edu-catalog` 点名「需凭据」而不是报「未知 entry」。
     "edu-catalog": ("http://cheap6.mesh.finddata.cn:31909/mcp", "edu-catalog", "启材线目录查询/订阅"),
+    # 启材课堂/学习（2026-11-30 上线，后端无鉴权门）：直连 mesh 可裸探。
+    # 端点用 mesh IP（cheap1 = 100.64.0.11），主机名在部分开发机不解析。
+    "edu-classroom": ("http://100.64.0.11:8413/mcp", "edu-classroom", "启材课堂：课程素材→互动课堂生成与状态"),
+    "edu-learning": ("http://100.64.0.11:8414/mcp", "edu-learning", "启材学习：学习者模型/教学策略/导出删除"),
 }
 
 #: 工具面必须带凭据的条目：裸探会 401（那是在路由的判据，不是故障）。这些条目的

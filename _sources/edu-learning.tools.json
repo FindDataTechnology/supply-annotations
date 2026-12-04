@@ -1,0 +1,35 @@
+{
+  "server_name": "edu-learning",
+  "description": "启材学习：学习者模型/教学策略/导出删除",
+  "tags": [],
+  "tools": [
+    {
+      "name": "learn_attempt",
+      "description": "记一次作答（唯一写证据的入口）。error 必须是闭表标签，否则拒绝。"
+    },
+    {
+      "name": "learn_delete",
+      "description": "删除学习者全部证据（不可恢复）。"
+    },
+    {
+      "name": "learn_export",
+      "description": "导出学习者全部状态与证据（可独立复现）。"
+    },
+    {
+      "name": "learn_graph",
+      "description": "返回知识点与封闭错因表（教学决策的唯一合法标签来源）。"
+    },
+    {
+      "name": "learn_plan",
+      "description": "决定这一回合该怎么教（不生成文本）：僵局类型、动作、理由、策略版本。"
+    },
+    {
+      "name": "learn_state",
+      "description": "查掌握度；给 kc 时返回推导来源（证据计数、正确数、衰减规则、规则版本）。"
+    },
+    {
+      "name": "learn_turn",
+      "description": "收下一回合：判披露越界、落审计、按需落证据。返回判定与是否越界。"
+    }
+  ]
+}

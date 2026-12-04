@@ -1,0 +1,19 @@
+{
+  "server_name": "edu-classroom",
+  "description": "启材课堂：课程素材→互动课堂生成与状态",
+  "tags": [],
+  "tools": [
+    {
+      "name": "classroom_generate",
+      "description": "提交课堂生成任务；wait=False 立即返回 run_id，wait=True 最多等 30 分钟到终态。"
+    },
+    {
+      "name": "classroom_material",
+      "description": "课程产物（course + license_manifest）→ 课堂素材 Markdown 与 requirement。"
+    },
+    {
+      "name": "classroom_status",
+      "description": "查询生成任务状态；completed 时返回课堂 URL。"
+    }
+  ]
+}
