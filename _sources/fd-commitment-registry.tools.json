@@ -1,0 +1,31 @@
+{
+  "server_name": "fd-commitment-registry",
+  "description": "承诺市场的登记与裁决账服务：判据册版本化、承诺前置校验、裁决三态、陈旧标定；纯 SQLite，无外部依赖。",
+  "tags": [],
+  "tools": [
+    {
+      "name": "create_commitment",
+      "description": "立一份承诺；边界正反两面必填、判据在册且钉版本、agent 类须有人类责任人；前置校验不过即拒收。"
+    },
+    {
+      "name": "get_commitment",
+      "description": "读一份承诺：交付/拒绝边界、所引判据与版本、执行者类型、责任人、在险额与期限。"
+    },
+    {
+      "name": "get_verdict",
+      "description": "读一条裁决：状态、陈旧标记与原始结论。"
+    },
+    {
+      "name": "mark_stale_verdicts",
+      "description": "按过期 ∨ 判据升版 ∨ 上游变更扫描并标陈旧；幂等，不改写原始结论，返回新标列表。"
+    },
+    {
+      "name": "record_verdict",
+      "description": "记一条裁决；执行者不得自证，无法判定须带缺失清单，证据须带可复跑路径。"
+    },
+    {
+      "name": "register_criterion",
+      "description": "登记判据的一个新版本；必须带反例与「判过红」的可复核记录，缺任一即拒收，返回新版本号。"
+    }
+  ]
+}

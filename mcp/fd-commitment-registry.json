@@ -1,0 +1,204 @@
+{
+ "version": 1,
+ "server": "fd-commitment-registry",
+ "annotation": {
+  "human": {
+   "zh": {
+    "name": "承诺登记与裁决账",
+    "summary": "承诺市场的登记与裁决账：判据册版本化；承诺前置校验（边界正反两面、判据在册且钉版本、agent 类须有人类责任人）；裁决三态（执行者不得自证、无法判定须带缺失清单、证据须可复跑）；陈旧标定（过期、判据升版、上游变更）。",
+    "whenToUse": "需要把承诺与判据落成可复算、可过期、不可自证的记录，或扫描旧裁决是否因过期、升版、上游变更而陈旧时。"
+   },
+   "en": {
+    "name": "Commitment registry & verdict ledger",
+    "summary": "Commitment market registry and verdict ledger: versioned criteria, pre-checked commitments, three-state verdicts without self-certification, staleness flagged on expiry, upgrade or upstream change.",
+    "whenToUse": "When commitments and criteria must become recomputable, expirable, non-self-certifying records, or old verdicts must be scanned for staleness."
+   },
+   "ja": {
+    "name": "コミットメント登録と判定台帳",
+    "summary": "コミットメント市場の登録・判定台帳：判拠集のバージョン管理、コミットメント事前検証（境界の表裏両面、登録済みで版固定の判拠、agent 系には人間の責任者）、判定三態（実行者による自己証明の禁止、判定不能は欠清单必須、証拠は再実行可能）、陳旧マーク（期限切れ・判拠改版・上流変更）。",
+    "whenToUse": "コミットメントと判拠を再計算可能・期限付き・自己証明不可の記録にするとき、または旧判定が期限切れ・改版・上流変更で陳旧化していないかを走査するとき。"
+   },
+   "es": {
+    "name": "Registro de compromisos y veredictos",
+    "summary": "Registro y libro de veredictos del mercado de compromisos: criterios versionados, compromisos validados, veredictos en tres estados sin auto-certificación y marca de obsolescencia.",
+    "whenToUse": "Cuando los compromisos y criterios deban ser registros recomputables, caducables y no auto-certificables, o al escanear veredictos antiguos."
+   },
+   "fr": {
+    "name": "Registre des engagements et verdicts",
+    "summary": "Registre et livre des verdicts du marché des engagements : critères versionnés, engagements contrôlés, verdicts en trois états sans auto-certification et marque d'obsolescence.",
+    "whenToUse": "Quand engagements et critères doivent être des enregistrements recalculables, périssables, non auto-certifiables, ou pour scanner d'anciens verdicts."
+   }
+  },
+  "canonical": {
+   "brief": "Commitment registry MCP: versioned criterion book; commitments pass boundary, pinned-criterion and human-holder pre-checks; verdicts are non-self-certifying, undecided ones carry a missing manifest, evidence must be rerunnable; stale flags on expiry, upgrade or upstream change."
+  },
+  "tools": {
+   "register_criterion": {
+    "human": {
+     "zh": {
+      "name": "登记判据版本",
+      "summary": "登记一条判据的新版本并返回版本号；必须带反例与「判过红」的可复核记录，缺任一即拒收。"
+     },
+     "en": {
+      "name": "Register criterion version",
+      "summary": "Registers a new criterion version and returns its number; a counter-case and a re-checkable record of past red verdicts are both required, otherwise rejected."
+     },
+     "ja": {
+      "name": "判拠バージョンを登録",
+      "summary": "判拠の新版本を登録して版番号を返します。反例と「赤判定を出した」再実行可能な記録の両方が必須、欠ければ拒否されます。"
+     },
+     "es": {
+      "name": "Registrar versión de criterio",
+      "summary": "Registra una nueva versión del criterio y devuelve su número; se exigen caso contrario y registro verificable de fallos previos; falta uno y se rechaza."
+     },
+     "fr": {
+      "name": "Enregistrer une version de critère",
+      "summary": "Enregistre une nouvelle version de critère et renvoie son numéro ; contre-exemple et trace vérifiable de verdicts rouges passés requis ; rejeté si l'un manque."
+     }
+    },
+    "canonical": {
+     "brief": "register_criterion: WRITE — registers a new criterion version; counter-case and re-checkable red-evidence record are mandatory, otherwise rejected; returns the new version number."
+    }
+   },
+   "create_commitment": {
+    "human": {
+     "zh": {
+      "name": "开立承诺",
+      "summary": "立一份承诺；边界正反两面必填，所引判据须在册且钉版本，agent 类须有人类责任人，前置校验不过即拒收。"
+     },
+     "en": {
+      "name": "Create commitment",
+      "summary": "Creates a commitment; both boundary sides are required, cited criteria must be registered and version-pinned, agent executors need a human liability holder; rejected on pre-check failure."
+     },
+     "ja": {
+      "name": "コミットメントを作成",
+      "summary": "コミットメントを立てます。境界の表裏両面が必須、引用判拠は登録済みで版固定、agent 系には人間責任者が必要。事前検証を通らなければ拒否されます。"
+     },
+     "es": {
+      "name": "Crear compromiso",
+      "summary": "Crea un compromiso; ambos lados del límite obligatorios, criterios citados registrados y fijados por versión, ejecutor de agente con responsable humano; rechazado si falla la validación previa."
+     },
+     "fr": {
+      "name": "Créer un engagement",
+      "summary": "Crée un engagement ; deux côtés de la limite requis, critères cités enregistrés et épinglés par version, exécuteur d'agent avec responsable humain ; rejeté au contrôle préalable."
+     }
+    },
+    "canonical": {
+     "brief": "create_commitment: WRITE — creates a commitment; both boundary sides, registered pinned criteria and a human liability holder for agent executors are enforced up front; rejected on failure."
+    }
+   },
+   "record_verdict": {
+    "human": {
+     "zh": {
+      "name": "记录裁决",
+      "summary": "记一条裁决；执行者不得验收自己，无法判定须带缺失清单，通过/失败证据须带可复跑路径。"
+     },
+     "en": {
+      "name": "Record verdict",
+      "summary": "Records a verdict; the executor cannot certify their own output, undecided verdicts must carry a missing manifest, pass/fail evidence must include a rerun path."
+     },
+     "ja": {
+      "name": "判定を記録",
+      "summary": "判定を 1 件記録します。実行者は自分の成果を検収できず、判定不能は欠清单必須、可/不可の証拠は再実行可能パスを必須とします。"
+     },
+     "es": {
+      "name": "Registrar veredicto",
+      "summary": "Registra un veredicto; el ejecutor no puede certificar lo suyo, el indecidible lleva lista de faltantes, la evidencia de paso/fallo incluye ruta de repetición."
+     },
+     "fr": {
+      "name": "Enregistrer un verdict",
+      "summary": "Enregistre un verdict ; l'exécuteur ne peut certifier son propre travail, l'indécidable porte la liste des manques, la preuve de réussite/échec inclut un chemin de reproduction."
+     }
+    },
+    "canonical": {
+     "brief": "record_verdict: WRITE — records a verdict; no self-certification, undecided verdicts require a missing manifest, pass/fail evidence must carry a rerunnable path."
+    }
+   },
+   "get_commitment": {
+    "human": {
+     "zh": {
+      "name": "查阅承诺",
+      "summary": "读一份承诺的交付与拒绝边界、所引判据及版本、执行者类型、责任人、在险额与期限；只读。"
+     },
+     "en": {
+      "name": "Read commitment",
+      "summary": "Reads one commitment's deliver/refuse boundaries, cited criteria and versions, executor kind, liability holder, at-risk amount and deadline; read-only."
+     },
+     "ja": {
+      "name": "コミットメントを照会",
+      "summary": "コミットメントの交付・拒否境界、引用判拠と版、実行者種別、責任者、在リスク額と期限を読み取ります。読み取り専用。"
+     },
+     "es": {
+      "name": "Leer compromiso",
+      "summary": "Lee los límites de entrega/rechazo, criterios citados y versiones, tipo de ejecutor, responsable, riesgo y plazo de un compromiso; solo lectura."
+     },
+     "fr": {
+      "name": "Lire un engagement",
+      "summary": "Lit les limites de livraison/refus, critères cités et versions, type d'exécuteur, responsable, montant à risque et échéance d'un engagement ; lecture seule."
+     }
+    },
+    "canonical": {
+     "brief": "get_commitment: READ — returns one commitment's boundaries, cited criteria and versions, executor kind, liability holder, at-risk amount and deadline; read-only."
+    }
+   },
+   "get_verdict": {
+    "human": {
+     "zh": {
+      "name": "查阅裁决",
+      "summary": "读一条裁决的状态、陈旧标记与原始结论；只读。"
+     },
+     "en": {
+      "name": "Read verdict",
+      "summary": "Reads one verdict's state, stale flag and original conclusion; read-only."
+     },
+     "ja": {
+      "name": "判定を照会",
+      "summary": "判定の状態、陳旧マークと元の結論を読み取ります。読み取り専用。"
+     },
+     "es": {
+      "name": "Leer veredicto",
+      "summary": "Lee el estado, la marca de obsolescencia y la conclusión original de un veredicto; solo lectura."
+     },
+     "fr": {
+      "name": "Lire un verdict",
+      "summary": "Lit l'état, le marqueur d'obsolescence et la conclusion originale d'un verdict ; lecture seule."
+     }
+    },
+    "canonical": {
+     "brief": "get_verdict: READ — returns one verdict's state, stale flag and original conclusion; read-only."
+    }
+   },
+   "mark_stale_verdicts": {
+    "human": {
+     "zh": {
+      "name": "扫描陈旧裁决",
+      "summary": "按过期、判据升版或上游变更扫描在册裁决并标陈旧；幂等，不改写原始结论，返回新标列表。"
+     },
+     "en": {
+      "name": "Flag stale verdicts",
+      "summary": "Scans registered verdicts and flags stale ones on expiry, criterion upgrade or upstream change; idempotent, original conclusions are kept, returns the newly flagged list."
+     },
+     "ja": {
+      "name": "陳旧判定を走査",
+      "summary": "期限切れ・判拠改版・上流変更で登録済み判定を走査し陳旧マークを付けます。冪等で元の結論は書き換えず、新規マーク一覧を返します。"
+     },
+     "es": {
+      "name": "Marcar veredictos obsoletos",
+      "summary": "Escanea veredictos registrados y marca obsoletos por caducidad, subida de criterio o cambio de origen; idempotente, conserva la conclusión original y devuelve la lista nueva."
+     },
+     "fr": {
+      "name": "Marquer les verdicts obsolètes",
+      "summary": "Scanne les verdicts enregistrés et marque les obsolètes par expiration, montée de critère ou changement d'amont ; idempotent, conclusion conservée, renvoie la liste nouvellement marquée."
+     }
+    },
+    "canonical": {
+     "brief": "mark_stale_verdicts: WRITE (stale flags only) — flags verdicts stale on expiry, criterion upgrade or upstream change; idempotent, never rewrites the original conclusion; returns newly flagged entries."
+    }
+   }
+  },
+  "provenance": {
+   "source": "finddata-supply-annotations",
+   "updatedAt": "2026-12-06"
+  }
+ }
+}
